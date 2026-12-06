@@ -98,6 +98,8 @@ docker compose --env-file deploy/.env.local \
 
 Com o Yarn instalado, `yarn local:up` faz o mesmo. Isso sobe o painel, a API, o worker, o PostgreSQL, o Redis, o LocalStack e a calculadora de tributos. A imagem da calculadora é construída a partir do repositório oficial de código aberto no GitHub, numa versão fixa (veja [deploy/README.md](deploy/README.md)); não precisa configurar nada. As migrações do banco rodam antes de as aplicações iniciarem.
 
+> **Atenção: o S3 é obrigatório para autorizar notas.** A autorização grava o XML da nota no S3 antes de concluir. Se o S3 (LocalStack no Docker, ou um equivalente como o `s3rver` em `http://localhost:4566` com o bucket `corvo-nfse`) estiver fora do ar, a nota fica presa em `reconciliation_required` e nunca autoriza, mesmo com o provedor de teste respondendo "authorized". Sem Docker (por exemplo, numa VM/sandbox sem privilégio de mount namespace, onde o `docker run` falha), suba PostgreSQL e Redis nativos e um servidor S3 compatível na porta 4566 com o bucket `corvo-nfse`, apontando `STORAGE_S3_ENDPOINT` para ele.
+
 | Abra | Endereço |
 | --- | --- |
 | Painel | [localhost:4000](http://localhost:4000) |
